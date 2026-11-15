@@ -84,7 +84,7 @@ export default function Login() {
         </p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-100">climbcal</h1>
         <p className="mt-1 text-sm text-zinc-400">
-          See who is climbing, where, and when - this week.
+          See who is climbing, where, and when.
         </p>
       </div>
 

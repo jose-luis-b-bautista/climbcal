@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/jose-luis-b-bautista/climbcal/actions/workflows/ci.yml/badge.svg)](https://github.com/jose-luis-b-bautista/climbcal/actions/workflows/ci.yml)
 
-A small web app for one question: **who is climbing, where, and when - this week?** Open the week
+A small web app for one question: **who is climbing, where, and when** Open the week
 view, see your friends' sessions as cards (name, gym, time window), and add your own. Profiles are
 public or private: private schedules are only visible to accepted friends, public profiles also show
 up on a public climbers feed and can be handed out as a share link (`/u/<username>`) that opens even
