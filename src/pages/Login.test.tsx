@@ -18,11 +18,11 @@ vi.mock('../lib/supabase', async () => {
   }
 })
 
-function renderLogin() {
+function renderLogin(path = '/login') {
   // Same provider nesting as main.tsx.
   return render(
     <ThemeProvider>
-      <MemoryRouter initialEntries={['/login']}>
+      <MemoryRouter initialEntries={[path]}>
         <AuthProvider>
           <Login />
         </AuthProvider>
@@ -45,6 +45,11 @@ describe('<Login />', () => {
     expect(screen.getByLabelText('Email')).toBeTruthy()
     expect(screen.getByLabelText('Password')).toBeTruthy()
 
+    // The landing page is one click away, and the logo screen still offers it.
+    expect(
+      screen.getByRole('link', { name: 'Back to the climbcal home page' }).getAttribute('href'),
+    ).toBe('/')
+
     // Seeded dark preference ⇒ the switch offers light mode.
     const toggle = screen.getByRole('button', { name: 'Switch to light mode' })
     expect(document.documentElement.classList.contains('dark')).toBe(true)
@@ -53,5 +58,13 @@ describe('<Login />', () => {
 
     expect(document.documentElement.classList.contains('dark')).toBe(false)
     expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeTruthy()
+  })
+
+  it('opens on the create-account tab that the landing page links to', async () => {
+    renderLogin('/login?mode=signup')
+
+    expect(await screen.findByLabelText('Email')).toBeTruthy()
+    // The password hint only exists on the sign-up form.
+    expect(screen.getByText('At least 6 characters.')).toBeTruthy()
   })
 })

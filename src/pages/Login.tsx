@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { SetupRequired } from '../components/ProtectedRoute'
 import { ThemeToggle } from '../components/ThemeToggle'
 import {
@@ -7,6 +7,7 @@ import {
   Field,
   Notice,
   PageLoader,
+  ghostButtonClass,
   inputClass,
   primaryButtonClass,
   secondaryButtonClass,
@@ -25,7 +26,11 @@ export default function Login() {
   // come back to it, and the email-confirmation round trip returns to this same
   // URL - which is why the param is read from the query, not from router state.
   const nextParam = searchParams.get('next')
-  const [mode, setMode] = useState<Mode>('signin')
+  // The landing page sends "Create a free account" here as `?mode=signup`, so
+  // the tab a visitor asked for is the one that opens. Both tabs stay visible.
+  const [mode, setMode] = useState<Mode>(
+    searchParams.get('mode') === 'signup' ? 'signup' : 'signin',
+  )
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
@@ -77,6 +82,13 @@ export default function Login() {
 
   return (
     <div className="relative mx-auto flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-12">
+      <Link
+        to="/"
+        className={`${ghostButtonClass} absolute left-4 top-4`}
+        aria-label="Back to the climbcal home page"
+      >
+        <span aria-hidden="true">←</span> Back
+      </Link>
       <ThemeToggle className="absolute right-4 top-4" />
       <div className="mb-6 text-center">
         <p className="text-3xl" aria-hidden="true">
