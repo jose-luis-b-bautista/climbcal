@@ -25,6 +25,9 @@ or write what.
 
 ## Features
 
+- **Landing page** - `/` is public: what climbcal is for, a sample week built from the real card
+  primitives, and the way in (create an account or sign in, with `?mode=signup` opening the sign-up
+  tab). A signed-in visitor is forwarded to their week, and an unknown URL lands here.
 - **Auth & onboarding** - email + password; pick a username, display name and visibility (private by
   default).
 - **Calendar** (home) - **Today** and **Tomorrow** summary cards on top (with "On now" / "Finished"

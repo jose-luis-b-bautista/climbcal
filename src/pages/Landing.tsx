@@ -152,11 +152,6 @@ const STEPS = [
   },
 ]
 
-const PRIVACY_POINTS = [
-  'Only accepted friends can see your sessions.',
-]
-
-
 export default function Landing() {
   const { session, loading } = useAuth()
 
@@ -214,7 +209,7 @@ export default function Landing() {
       <main className="flex-1">
         {/* Hero ------------------------------------------------------------- */}
         <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pb-24 lg:pt-16">
-          <div>
+          <div className="min-w-0">
             <h1 className="mt-5 text-4xl font-semibold tracking-tight text-zinc-100 sm:text-5xl">
               <span className="text-emerald-400">Who</span> is climbing, <span className="text-emerald-400">where</span>, and <span className="text-emerald-400">when?</span>
             </h1>
@@ -366,7 +361,7 @@ export default function Landing() {
  */
 function WeekPreview() {
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 shadow-xl shadow-black/20 sm:p-5">
+    <div className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 shadow-xl shadow-black/20 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-zinc-100">This week</p>

@@ -411,6 +411,7 @@ encode it as a test that reads the real source so it can't silently drift.
 | Design primitives & class tokens | `src/components/ui.tsx` |
 | Comment thread (session + wall) | `src/components/Comments.tsx` |
 | App shell / header / nav | `src/components/Layout.tsx` |
+| Public landing page (signed-out `/`) | `src/pages/Landing.tsx` |
 | Avatar palette | `src/lib/avatar.ts` |
 | Gym brand colours | `src/lib/gymColors.ts` |
 | Heatmap / stats visuals | `src/lib/stats.ts` |
