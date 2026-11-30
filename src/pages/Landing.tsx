@@ -82,7 +82,7 @@ const SAMPLE_WEEK: Array<{ day: string; date: string; sessions: SampleSession[] 
         climber: SAMPLE_PEOPLE.diego,
         time: '07:00 – 09:00',
         gym: 'Boulder Space',
-        note: 'Sunrise session before work',
+        note: 'After work session',
       },
       {
         climber: SAMPLE_PEOPLE.ana,
