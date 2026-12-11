@@ -220,33 +220,29 @@ export function createSupabaseMock(
       },
       signInWithPassword: async (credentials: { email: string; password: string }) => {
         recordAuthCall('signInWithPassword', [credentials])
-        if (authResolver) {
-          return authResolver({ method: 'signInWithPassword', args: [credentials] })
+        const result = await authResolver({ method: 'signInWithPassword', args: [credentials] })
+        return {
+          data: (result?.data as { session: Session | null; user: unknown } | null | undefined) ?? { session: readSession(), user: readSession()?.user ?? null },
+          error: result?.error ?? null,
         }
-        return { data: { session: readSession(), user: readSession()?.user ?? null }, error: null }
       },
       signUp: async (credentials: { email: string; password: string; options?: { emailRedirectTo?: string } }) => {
         recordAuthCall('signUp', [credentials])
-        if (authResolver) {
-          return authResolver({ method: 'signUp', args: [credentials] })
+        const result = await authResolver({ method: 'signUp', args: [credentials] })
+        return {
+          data: (result?.data as { session: Session | null; user: unknown } | null | undefined) ?? { session: readSession(), user: readSession()?.user ?? null },
+          error: result?.error ?? null,
         }
-        // No session unless a session resolver was explicitly configured.
-        const sessionValue = readSession()
-        return { data: { session: sessionValue, user: sessionValue?.user ?? null }, error: null }
       },
       resetPasswordForEmail: async (email: string, options?: { redirectTo?: string }) => {
         recordAuthCall('resetPasswordForEmail', [email, options])
-        if (authResolver) {
-          return authResolver({ method: 'resetPasswordForEmail', args: [email, options] })
-        }
-        return { error: null }
+        const result = await authResolver({ method: 'resetPasswordForEmail', args: [email, options] })
+        return { error: result?.error ?? null }
       },
       updateUser: async (updates: { password?: string }) => {
         recordAuthCall('updateUser', [updates])
-        if (authResolver) {
-          return authResolver({ method: 'updateUser', args: [updates] })
-        }
-        return { error: null }
+        const result = await authResolver({ method: 'updateUser', args: [updates] })
+        return { error: result?.error ?? null }
       },
     },
     from: (table: string) => buildQuery(table),
