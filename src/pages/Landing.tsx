@@ -174,7 +174,7 @@ export default function Landing() {
             <span className="text-lg font-semibold tracking-tight text-zinc-100">
               climbcal
               <span className="ml-1 text-xs font-semibold tracking-tight text-zinc-400">
-                (alpha)
+                (beta)
               </span>
             </span>
           </Link>
@@ -335,7 +335,7 @@ export default function Landing() {
       <footer className="border-t border-zinc-800/70">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            <span aria-hidden="true">🧗</span> climbcal (alpha) - a shared climbing calendar for a
+            <span aria-hidden="true">🧗</span> climbcal (beta) - a shared climbing calendar for a
             friend group.
           </p>
           <nav className="flex items-center gap-4">

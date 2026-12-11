@@ -39,7 +39,7 @@ function LayoutShell() {
             🧗
           </span>
           <span className="text-lg font-semibold tracking-tight text-zinc-100">climbcal
-            <span className="text-xs font-semibold tracking-tight text-zinc-100"> (alpha)</span>
+            <span className="text-xs font-semibold tracking-tight text-zinc-100"> (beta)</span>
           </span>
         </div>
 
