@@ -437,7 +437,6 @@ export default function Stats() {
           <Card>
             <SectionHeading
               title="Where I climb"
-              hint="Sessions per gym, including sessions that offered two."
             />
             {rankedGyms.length === 0 ? (
               <EmptyState title="No gyms yet" hint="Name a gym on a session to see this fill in." />
