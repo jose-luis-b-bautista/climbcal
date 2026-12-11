@@ -34,7 +34,7 @@ export default function ResetPassword() {
   // the recovery session, so the user actually sees the confirmation.
   if (success) {
     return (
-      <div className="flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-12">
+      <div className="relative mx-auto flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-12">
         <Link
           to="/"
           className={`${ghostButtonClass} absolute left-4 top-4`}
@@ -65,7 +65,7 @@ export default function ResetPassword() {
   // Show a friendly message and link back to login/forgot-password.
   if (!session) {
     return (
-      <div className="flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-12">
+      <div className="relative mx-auto flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-12">
         <Link
           to="/"
           className={`${ghostButtonClass} absolute left-4 top-4`}
@@ -126,7 +126,7 @@ export default function ResetPassword() {
 
 
   return (
-    <div className="flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-12">
+    <div className="relative mx-auto flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-12">
       <Link
         to="/"
         className={`${ghostButtonClass} absolute left-4 top-4`}
