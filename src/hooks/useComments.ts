@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { hasProfanity, isDuplicateComment } from '../lib/moderation'
 import type { CommentEntry, Profile } from '../types'
 import { useAuth } from './useAuth'
 
@@ -157,6 +158,13 @@ export function useComments({ kind, targetId, enabled = true }: UseCommentsArgs)
       if (!text || !targetId) return
       if (!viewerId) throw new Error('Sign in to add a comment.')
 
+      // Client-side mirrors of the server rules (see the moderation migration):
+      // reject profanity outright, and reject a repeat of something already posted.
+      if (hasProfanity(text)) throw new Error('That comment contains a blocked word.')
+      if (isDuplicateComment(rows.map((row) => row.body), text)) {
+        throw new Error('That comment was already posted.')
+      }
+
       // Branch the insert per table so the generated row type stays exact.
       const { data, error: insertError } =
         kind === 'climb'
@@ -184,7 +192,7 @@ export function useComments({ kind, targetId, enabled = true }: UseCommentsArgs)
         }
       }
     },
-    [kind, targetId, viewerId, viewerProfile],
+    [kind, targetId, viewerId, viewerProfile, rows],
   )
 
   const remove = useCallback(

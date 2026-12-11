@@ -190,6 +190,41 @@ describe('<SessionComments />', () => {
     expect((screen.getByRole('button', { name: 'Post' }) as HTMLButtonElement).disabled).toBe(true)
   })
 
+  it('rejects a comment containing a blocked word and does not insert', async () => {
+    renderThread()
+
+    fireEvent.click(screen.getByRole('button', { name: /comments/i }))
+    const box = await screen.findByRole('textbox')
+    fireEvent.change(box, { target: { value: 'you are a damn idiot' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Post' }))
+
+    expect(await screen.findByText(/blocked word/i)).toBeTruthy()
+    expect(state.calls).not.toContain('insert:climb_comments')
+    expect((box as HTMLTextAreaElement).value).toBe('you are a damn idiot')
+  })
+
+  it('rejects a duplicate of a comment already in the thread', async () => {
+    state.rows = [
+      {
+        id: 'comment-seed',
+        climb_id: state.ids.climb,
+        user_id: state.ids.viewer,
+        body: 'See everyone there.',
+        created_at: '2026-09-20T10:00:00.000Z',
+        updated_at: '2026-09-20T10:00:00.000Z',
+      },
+    ]
+    renderThread()
+
+    fireEvent.click(screen.getByRole('button', { name: /comments/i }))
+    const box = await screen.findByRole('textbox')
+    fireEvent.change(box, { target: { value: 'See everyone there.' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Post' }))
+
+    expect(await screen.findByText(/already posted/i)).toBeTruthy()
+    expect(state.calls).not.toContain('insert:climb_comments')
+  })
+
   it('lets the session owner delete another climber’s comment', async () => {
     seedMaraComment()
     // The viewer owns this session, so their rule applies to its whole thread.
