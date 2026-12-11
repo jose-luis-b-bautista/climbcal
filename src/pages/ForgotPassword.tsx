@@ -65,7 +65,6 @@ export default function ForgotPassword() {
             </Notice>
             <div className="rounded-lg border border-zinc-700 bg-zinc-950/60 p-3 text-xs text-zinc-400">
               The email will come from <code className="font-mono">noreply@mail.app.supabase.io</code>
-              <code className="font-mono">Reset your password</code>.
             </div>
             <Link to="/login" className={`${primaryButtonClass} w-full text-center`}>
               Back to sign in
