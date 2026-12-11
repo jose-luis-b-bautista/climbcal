@@ -172,7 +172,11 @@ export default function Login() {
               </Field>
               {mode === 'signin' ? (
                 <p className="text-sm text-zinc-400">
-                  Forgot your password? Contact the owner (@luisbauu_) of this app to reset it.
+                  Forgot your password?{' '}
+                  <Link to="/forgot-password" className="underline hover:text-zinc-100">
+                    Reset it here
+                  </Link>
+                  .
                 </p>
               ) : null}
 

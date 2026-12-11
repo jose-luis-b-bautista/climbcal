@@ -6,6 +6,8 @@ import Feed from './pages/Feed'
 import Friends from './pages/Friends'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 import Onboarding from './pages/Onboarding'
 import Settings from './pages/Settings'
 import SharedProfile from './pages/SharedProfile'
@@ -20,6 +22,16 @@ export default function App() {
           signing in. A signed-in visitor is redirected to their week by the
           page itself, so this route stays outside both auth gates. */}
       <Route path="/" element={<Landing />} />
+
+      {/* Public: share link - anyone can open. */}
+
+      {/* Public: forgot password - anyone can request a reset link. */}
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+
+      {/* Public: reset password - lands here after clicking the reset link in email.
+          The supabase-js `detectSessionInUrl: true` client config automatically processes
+          the hash tokens to establish a recovery session. */}
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Public on purpose: a share link has to open for someone who has not
           signed up, so this route sits outside both auth gates. */}

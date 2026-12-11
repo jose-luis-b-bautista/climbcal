@@ -32,6 +32,14 @@ export interface MockRpcContext {
 /** Answers `supabase.rpc(name, args)`; defaults to `{ data: null }`. */
 export type MockRpcResolver = (context: MockRpcContext) => MockResult
 
+export interface MockAuthContext {
+  method: string
+  args: unknown[]
+}
+
+/** Answers auth methods (`signInWithPassword`, `signUp`, `resetPasswordForEmail`, `updateUser`, `signOut`). */
+export type MockAuthResolver = (context: MockAuthContext) => Promise<{ data?: unknown; error?: { message: string } | null }>
+
 interface QueryBuilder {
   select: (columns?: string, options?: { head?: boolean; count?: string }) => QueryBuilder
   insert: (values: unknown) => QueryBuilder
@@ -61,9 +69,15 @@ export interface MockSupabaseClient {
     getSession: () => Promise<{ data: { session: Session | null }; error: null }>
     onAuthStateChange: (callback: unknown) => { data: { subscription: { unsubscribe: () => void } } }
     signOut: () => Promise<{ error: null }>
+    signInWithPassword: (credentials: { email: string; password: string }) => Promise<{ data: { session: Session | null; user: unknown } | null; error: { message: string } | null }>
+    signUp: (credentials: { email: string; password: string; options?: { emailRedirectTo?: string } }) => Promise<{ data: { session: Session | null; user: unknown } | null; error: { message: string } | null }>
+    resetPasswordForEmail: (email: string, options?: { redirectTo?: string }) => Promise<{ error: { message: string } | null }>
+    updateUser: (updates: { password?: string }) => Promise<{ error: { message: string } | null }>
   }
   from: (table: string) => QueryBuilder
   rpc: (fn: string, args?: Record<string, unknown>) => Promise<MockResult>
+  /** Recorded auth calls: [{ method, args }]. Handy for asserting a test triggered an email. */
+  authCalls: MockAuthContext[]
 }
 
 export const TEST_USER_ID = '11111111-1111-1111-1111-111111111111'
@@ -96,8 +110,13 @@ export function createSupabaseMock(
    */
   session: Session | null | (() => Session | null) = makeTestSession(),
   rpcResolver: MockRpcResolver = () => ({ data: null, error: null }),
+  authResolver: MockAuthResolver = () => Promise.resolve({ error: null }),
 ): MockSupabaseClient {
   const readSession = typeof session === 'function' ? session : () => session
+  const authCalls: MockAuthContext[] = []
+  const recordAuthCall = (method: string, args: unknown[]) => {
+    authCalls.push({ method, args })
+  }
   const buildQuery = (table: string): QueryBuilder => {
     const filters: Record<string, unknown> = {}
     let op: MockQueryOp = 'select'
@@ -195,9 +214,43 @@ export function createSupabaseMock(
       onAuthStateChange: () => ({
         data: { subscription: { unsubscribe: () => undefined } },
       }),
-      signOut: async () => ({ error: null }),
+      signOut: async () => {
+        recordAuthCall('signOut', [])
+        return { error: null }
+      },
+      signInWithPassword: async (credentials: { email: string; password: string }) => {
+        recordAuthCall('signInWithPassword', [credentials])
+        if (authResolver) {
+          return authResolver({ method: 'signInWithPassword', args: [credentials] })
+        }
+        return { data: { session: readSession(), user: readSession()?.user ?? null }, error: null }
+      },
+      signUp: async (credentials: { email: string; password: string; options?: { emailRedirectTo?: string } }) => {
+        recordAuthCall('signUp', [credentials])
+        if (authResolver) {
+          return authResolver({ method: 'signUp', args: [credentials] })
+        }
+        // No session unless a session resolver was explicitly configured.
+        const sessionValue = readSession()
+        return { data: { session: sessionValue, user: sessionValue?.user ?? null }, error: null }
+      },
+      resetPasswordForEmail: async (email: string, options?: { redirectTo?: string }) => {
+        recordAuthCall('resetPasswordForEmail', [email, options])
+        if (authResolver) {
+          return authResolver({ method: 'resetPasswordForEmail', args: [email, options] })
+        }
+        return { error: null }
+      },
+      updateUser: async (updates: { password?: string }) => {
+        recordAuthCall('updateUser', [updates])
+        if (authResolver) {
+          return authResolver({ method: 'updateUser', args: [updates] })
+        }
+        return { error: null }
+      },
     },
     from: (table: string) => buildQuery(table),
     rpc: async (fn, args) => rpcResolver({ fn, args: args ?? {} }),
+    authCalls,
   }
 }
