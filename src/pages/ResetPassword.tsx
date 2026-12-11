@@ -19,7 +19,7 @@ export default function ResetPassword() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [sessionResolved, setSessionResolved] = useState(false)
+  const [success, setSuccess] = useState(false)
   // The recovery flow:
   // 1. User clicks link in email -> lands here with hash tokens
   // 2. supabase-js (detectSessionInUrl: true) picks up tokens and creates a session
@@ -27,17 +27,8 @@ export default function ResetPassword() {
   // 4. useAuth sees the session -> we show the "choose new password" form
   // 5. User submits new password -> updateUser({ password }) -> signOut to clear recovery session
 
-  // Wait for the auth listener to settle (it runs on mount in AuthProvider).
-  // If we don't have a session after loading settled, no reset was in progress.
-  useEffect(() => {
-    if (loading) return
-    setSessionResolved(true)
-  }, [loading])
-
-
   if (!isSupabaseConfigured) return null // SetupRequired handled by parent routes
   if (loading) return <PageLoader label="Checking your session…" />
-  if (!sessionResolved) return null
 
   // Password was just updated. Keep showing this even after signOut() clears
   // the recovery session, so the user actually sees the confirmation.
